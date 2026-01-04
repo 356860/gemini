@@ -160,10 +160,7 @@ export class WriteTodosTool extends BaseDeclarativeTool<
 > {
   static readonly Name = WRITE_TODOS_TOOL_NAME;
 
-  constructor(
-    private readonly config: Config,
-    messageBus?: MessageBus,
-  ) {
+  constructor(messageBus?: MessageBus) {
     super(
       WriteTodosTool.Name,
       'WriteTodos',
@@ -269,14 +266,13 @@ export class WriteTodosTool extends BaseDeclarativeTool<
 
   protected createInvocation(
     params: WriteTodosToolParams,
-    _messageBus?: MessageBus,
+    messageBus?: MessageBus,
     _toolName?: string,
     _displayName?: string,
   ): ToolInvocation<WriteTodosToolParams, ToolResult> {
     return new WriteTodosToolInvocation(
       params,
-      this.config,
-      this.messageBus,
+      messageBus ?? this.messageBus,
       _toolName,
       _displayName,
     );
