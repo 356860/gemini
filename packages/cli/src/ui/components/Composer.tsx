@@ -182,6 +182,7 @@ export const Composer = () => {
           streamingState={uiState.streamingState}
           suggestionsPosition={suggestionsPosition}
           onSuggestionsVisibilityChange={setSuggestionsVisible}
+          clipboardImages={uiState.clipboardImages}
         />
       )}
 
